@@ -1,64 +1,88 @@
-Projeto Perceptron: Aprendendo Portas Lógicas
----
-Sobre o Projeto
-Este projeto representa meu estudo prático sobre a unidade fundamental de uma rede neural: o Perceptron. Desenvolvido como parte dos estudos da disciplina de Inteligência Artificial, o objetivo foi implementar um Perceptron do zero, usando apenas Python e NumPy, para entender na prática como funciona o processo de aprendizado, ajuste de pesos e classificação binária.
+ # Projeto Perceptron: Portas Lógicas com Python e NumPy
 
-Comecei com a tarefa de ensinar o modelo a reconhecer portas lógicas simples (OR, AND) e evoluí a implementação para uma versão mais robusta e escalável.
----
- Conceitos Abordados
-Algoritmo Perceptron: Implementação da estrutura, incluindo a soma ponderada das entradas e o papel do bias.
+  Este projeto é uma implementação do zero do algoritmo Perceptron, utilizando apenas Python e NumPy. O
+  objetivo é demonstrar na prática os conceitos fundamentais de uma rede neural, como aprendizado
+  supervisionado, ajuste de pesos e classificação binária, aplicando o modelo para resolver portas lógicas
+  (AND, OR).
 
-Funções de Ativação: Estudo e aplicação das funções Sigmoid e Degrau (Step Function).
+  ---
 
-Processo de Treinamento: Entendimento da regra de aprendizado (Gradient Descent simplificado), onde os pesos são ajustados com base no erro.
+  ###  Sobre o Projeto
 
-Hiperparâmetros: Análise prática do impacto da taxa de aprendizado (learning_rate) e do número de épocas (epochs) na convergência do modelo.
+  Desenvolvido como um estudo prático de Inteligência Artificial, este repositório documenta a evolução de
+  um Perceptron simples para uma versão mais robusta e escalável. A implementação foi feita de forma
+  incremental para isolar e entender cada componente do algoritmo.
 
-Vetorização com NumPy: Otimização do código para uma versão genérica, utilizando operações vetoriais para maior eficiência.
----
- Estrutura do Repositório
-O projeto foi organizado de forma incremental para demonstrar cada etapa do aprendizado:
+  ###  Conceitos Abordados
 
-perceptron_or.py: Primeira implementação, focada em resolver a porta lógica OR com a função Sigmoid.
+  - Algoritmo Perceptron: Estrutura do modelo, incluindo a soma ponderada das entradas e a função do bias.
+  - Funções de Ativação: Aplicação e análise comparativa das funções Sigmoid e Degrau (Step Function).
+  - Processo de Treinamento: Implementação da regra de aprendizado, onde os pesos são ajustados
+  iterativamente com base no erro da previsão.
+  - Ajuste de Hiperparâmetros: Análise prática do impacto da taxa de aprendizado (learning rate) e do número
+   de épocas (epochs) na convergência do modelo.
+  - Vetorização com NumPy: Otimização do código para uma versão genérica e eficiente, utilizando operações
+  vetoriais em vez de loops.
 
-perceptron_and.py: Pequena adaptação do código base para resolver a porta lógica AND, demonstrando a flexibilidade do modelo.
+  ###  Estrutura do Repositório
 
-perceptron_degrau.py: Versão alternativa que utiliza a clássica função Degrau como ativação, comparando seu comportamento com a Sigmoid.
+  - `perceptron_or.py`: Primeira implementação, focada em resolver a porta lógica OR com a função Sigmoid.
+  - `perceptron_and.py`: Adaptação do código base para resolver a porta lógica AND, demonstrando a
+  flexibilidade do modelo.
+  - `perceptron_degrau.py`: Versão alternativa que utiliza a clássica função Degrau como ativação, para fins
+   de comparação.
+  - `perceptron_generico.py`: Evolução final do projeto. Um Perceptron escalável que funciona para N
+  entradas, utilizando vetorização para maior eficiência e clareza.
 
-perceptron_generico.py: A evolução final do projeto. Um Perceptron escalável que funciona para N entradas, utilizando vetorização para ser mais eficiente e limpo.
----
- Como Executar
-Para executar os testes, basta ter Python e NumPy instalados.
+  ###  Como Executar
 
-Bash
+  Pré-requisitos:
+  - Python 3.x
+  - NumPy
 
-# 1. Clone o repositório
-git clone https://github.com/Humberto-Faculdade/Perceptron
+  `bash
+  # 1. Clone o repositório
+  git clone https://github.com/Humberto-Faculdade/Perceptron
 
-# 2. Navegue até a pasta
-cd NomeDoSeuRepositorio
+  # 2. Navegue até a pasta do projeto
+  cd Perceptron
 
-# 3. Instale a única dependência
-pip install numpy
+  # 3. Instale a dependência
+  pip install numpy
 
-# 4. Execute qualquer um dos scripts
-python perceptron_and.py
-# ou
-python perceptron_generico.py
----
- Análises e Resultados
-Neste projeto, não me contentei apenas em implementar o código. Fiz questão de experimentar com os parâmetros para entender o comportamento do Perceptron.
+  # 4. Execute qualquer um dos scripts
+  python perceptron_and.py
+  # ou
+  python perceptron_generico.py
 
-Taxa de Aprendizado: Percebi que uma taxa muito alta (acima de 1.0) pode fazer o modelo "pular" o ponto ideal de convergência, resultando em um erro instável. Uma taxa muito baixa (como 0.001) torna o aprendizado extremamente lento, exigindo muito mais épocas para chegar ao mesmo resultado. O valor de 0.1 se mostrou um ótimo equilíbrio.
+  `
 
-Função de Ativação (Degrau vs. Sigmoid): Para problemas simples e linearmente separáveis como AND e OR, ambas as funções chegaram ao resultado correto. A principal diferença que notei foi na "suavidade" do aprendizado. A Sigmoid fornece um erro gradual, que informa o quão "longe" a previsão estava, enquanto a Degrau apenas informa se estava "certo ou errado".
+  ###  Análise e Resultados
 
-A Limitação do Perceptron: Um ponto importante que o estudo prático deixou claro foi a limitação do Perceptron simples. Ele é incapaz de resolver problemas que não são linearmente separáveis, como a famosa porta XOR (OU Exclusivo). Para isso, seria necessária uma rede com mais camadas (Multi-Layer Perceptron).
----
- Evolução: O Perceptron Genérico
-Para solidificar o conhecimento, decidi refatorar o código para uma versão genérica (perceptron_generico.py). Em vez de pesos nomeados (w1, w2), ele usa um vetor de pesos. Isso traz duas grandes vantagens:
+  Impacto da Taxa de Aprendizado:
+  - Uma taxa muito alta (> 1.0) pode fazer o modelo divergir, com o erro oscilando sem nunca encontrar o
+  ponto ideal.
+  - Uma taxa muito baixa (< 0.01) torna o aprendizado lento, exigindo um número excessivo de épocas.
+  - O valor de 0.1 demonstrou ser um ponto de equilíbrio ideal entre velocidade e estabilidade para este
+  problema.
 
-Eficiência: Utiliza o np.dot (produto escalar) do NumPy para calcular a soma ponderada de uma só vez, o que é muito mais rápido que um loop.
+  Função de Ativação (Degrau vs. Sigmoid):
+  Ambas as funções foram eficazes para resolver os problemas propostos. A principal diferença notada foi na
+  natureza do erro: a Sigmoid fornece um erro gradual (o quão "longe" a previsão estava), enquanto a Degrau
+  apenas informa se a previsão estava "certa ou errada", tornando o ajuste menos granular.
 
-Escalabilidade: O código agora funciona para qualquer número de entradas sem precisar de nenhuma alteração na classe.
+  > A Limitação Fundamental do Perceptron
+  > O estudo prático confirmou a principal limitação do modelo: sua incapacidade de resolver problemas que
+  não são linearmente separáveis, como a porta XOR. Para essa tarefa, seria necessária uma arquitetura mais
+  complexa, como uma Rede Neural de Múltiplas Camadas (Multi-Layer Perceptron).
 
+  ###  Evolução: Perceptron Genérico e Vetorizado
+
+  A versão final (perceptron_generico.py) foi refatorada para usar um vetor de pesos em vez de variáveis
+  nomeadas (w1, w2). Essa abordagem traz duas grandes vantagens:
+
+  1.  Eficiência: Utiliza o produto escalar do NumPy (np.dot) para calcular a soma ponderada de uma só vez,
+  o que é significativamente mais rápido que um loop for.
+  2.  Escalabilidade: O código se torna agnóstico ao número de entradas, funcionando para qualquer dimensão
+  sem necessidade de alterações na lógica da classe.
+  `
